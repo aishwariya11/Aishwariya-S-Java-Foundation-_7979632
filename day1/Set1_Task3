@@ -29,21 +29,14 @@ public class Day1_Set1_Task3 {
             new OrderData(110, 208, 900, "2026-12-16T10:22:30")
         };
         HashMap<String, Integer> orderMap = new HashMap<>();
-        DateTimeFormatter formatter =
-            DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
         System.out.println("Duplicate Orders:");
         for (OrderData order : orders) {
-            LocalDateTime time =
-                LocalDateTime.parse(order.createdAt, formatter);
-            String minute =
-                time.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
-            String key = order.customerId + "-"
-                    + order.amount + "-" + minute;
+            LocalDateTime time = LocalDateTime.parse(order.createdAt, formatter);
+            String minute = time.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+            String key = order.customerId + "-" + order.amount + "-" + minute;
             if (orderMap.containsKey(key)) {
-                System.out.println("Duplicate Order ID: "
-                        + order.orderId);
-                System.out.println("Original Order ID: "
-                        + orderMap.get(key));
+                System.out.println("Duplicate Order ID: " + order.orderId + "\nOriginal Order ID: " + orderMap.get(key));
             } else {
                 orderMap.put(key, order.orderId);
             }
@@ -51,8 +44,7 @@ public class Day1_Set1_Task3 {
     }
 }
 
---OUTPUT---
-
+---OUTPUT---
 Duplicate Orders:
 Duplicate Order ID: 105
 Original Order ID: 101
