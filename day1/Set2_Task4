@@ -19,8 +19,7 @@ class BankReviewQueue {
             System.out.println("Queue is empty");
             return;
         }
-        System.out.println("Reviewed transaction: "
-                + arr[front]);
+        System.out.println("Reviewed transaction: " + arr[front]);
         front = (front + 1) % arr.length;
         count--;
     }
@@ -41,8 +40,7 @@ class  BankAdjustmentStack{
             System.out.println("Stack is empty");
             return;
         }
-        System.out.println("Reversed adjustment: "
-                + arr[top--]);
+        System.out.println("Reversed adjustment: " + arr[top--]);
     }
 }
 public class Day1_Set2_Task4 {
