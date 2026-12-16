@@ -7,8 +7,7 @@ class Transaction {
     double amount;
     String merchant;
     long time;
-    Transaction(int id, String account, double amount,
-                String merchant, long time) {
+    Transaction(int id, String account, double amount,String merchant, long time) {
         this.transactionId = id;
         this.account = account;
         this.amount = amount;
@@ -25,24 +24,17 @@ public class Day1_Set2_Task3 {
             new Transaction(104, "ACC03", 300, "Myntra", 1200),
             new Transaction(105, "ACC02", 800, "Flipkart", 1250)
         };
-        HashMap<String, ArrayList<Transaction>> map =
-                new HashMap<>();
+        HashMap<String, ArrayList<Transaction>> map = new HashMap<>();
         System.out.println("Duplicate Transactions:");
         for (Transaction t : transactions) {
-            String key = t.account + "_" +
-                    t.amount + "_" + t.merchant;
+            String key = t.account + "_" + t.amount + "_" + t.merchant;
             if (map.containsKey(key)) {
-                ArrayList<Transaction> previous =
-                        map.get(key);
+                ArrayList<Transaction> previous = map.get(key);
                 for (Transaction old : previous) {
                     long difference = Math.abs(t.time - old.time);
                     if (difference <= 60) {
-                        System.out.println(
-                                "Duplicate Transaction ID: "
-                                + t.transactionId);
-                        System.out.println(
-                                "Original Transaction ID: "
-                                + old.transactionId);
+                        System.out.println("Duplicate Transaction ID: "+ t.transactionId);
+                        System.out.println("Original Transaction ID: "+ old.transactionId);
                     }
                 }
                 previous.add(t);
