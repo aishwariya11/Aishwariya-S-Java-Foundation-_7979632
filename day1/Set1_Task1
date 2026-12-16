@@ -109,3 +109,28 @@ public class Day1_Set1_Task1 {
         System.out.println("Space Complexity: O(n)");
     }
 }
+
+--- OUTPUT ---
+
+Total orders loaded: 10
+
+Linear Search Result:
+Order ID: 107
+Customer ID: 201
+Amount: 2500.0
+Created At: 2026-12-16T10:18:40
+Linear Search Time: 67000 ns
+
+Binary Search Result:
+Order ID: 107
+Customer ID: 201
+Amount: 2500.0
+Created At: 2026-12-16T10:18:40
+Binary Search Time: 11500 ns
+
+Time Complexity:
+Linear Search: O(n)
+Sorting: O(n log n) average
+Binary Search: O(log n)
+Space Complexity: O(n)
+
