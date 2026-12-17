@@ -1,3 +1,4 @@
+
 package com.hexaware;
 import java.util.*;
 public class Day1_Set1_Task2 {
@@ -23,34 +24,37 @@ public class Day1_Set1_Task2 {
             }
         }
     }
-    static void mergeSort(double[] arr, int left, int right) {
-        if (left < right) {
-            int mid = (left + right) / 2;
-            mergeSort(arr, left, mid);
-            mergeSort(arr, mid + 1, right);
-            merge(arr, left, mid, right);
-        }
-    }
-    static void merge(double[] arr, int left, int mid, int right) {
-        double[] temp = new double[right - left + 1];
-        int i = left;
-        int j = mid + 1;
-        int k = 0;
-        while (i <= mid && j <= right) {
-            if (arr[i] >= arr[j]) {
-                temp[k++] = arr[i++];
-            } else {
-                temp[k++] = arr[j++];
+    static void mergeSort(double[] arr) {
+        int n = arr.length;
+        int pass = 1;
+        for (int size = 1; size < n; size = size * 2) {
+            for (int left = 0; left < n; left += 2 * size) {
+                int mid = Math.min(left + size, n);
+                int right = Math.min(left + 2 * size, n);
+                int i = left;
+                int j = mid;
+                double[] temp = new double[right - left];
+                int k = 0;
+                while (i < mid && j < right) {
+                    if (arr[i] >= arr[j]) {
+                        temp[k++] = arr[i++];
+                    } else {
+                        temp[k++] = arr[j++];
+                    }
+                }
+                while (i < mid) {
+                    temp[k++] = arr[i++];
+                }
+                while (j < right) {
+                    temp[k++] = arr[j++];
+                }
+                for (int x = 0; x < temp.length; x++) {
+                    arr[left + x] = temp[x];
+                }
             }
-        }
-        while (i <= mid) {
-            temp[k++] = arr[i++];
-        }
-        while (j <= right) {
-            temp[k++] = arr[j++];
-        }
-        for (int x = 0; x < temp.length; x++) {
-            arr[left + x] = temp[x];
+            System.out.print("Merge Pass " + pass + ": ");
+            display(arr);
+            pass++;
         }
     }
     public static void main(String[] args) {
@@ -71,19 +75,24 @@ public class Day1_Set1_Task2 {
         display(bubble);
         System.out.println("\nMerge Sort:");
         start = System.nanoTime();
-        mergeSort(merge, 0, merge.length - 1);
+        mergeSort(merge);
         long mergeTime = System.nanoTime() - start;
         System.out.println("Merge Result:");
         display(merge);
         System.out.println("\nBuilt-in Sort:");
         start = System.nanoTime();
         Arrays.sort(builtIn);
+        System.out.println("After Arrays.sort() (Ascending):");
+        display(builtIn);
         for (int i = 0; i < builtIn.length / 2; i++) {
             double temp = builtIn[i];
             builtIn[i] = builtIn[builtIn.length - 1 - i];
             builtIn[builtIn.length - 1 - i] = temp;
+            System.out.print("Built-in Pass " + (i + 1) + ": ");
+            display(builtIn);
         }
         long builtInTime = System.nanoTime() - start;
+        System.out.println("Built-in Result:");
         display(builtIn);
         System.out.println("\nExecution Time:");
         System.out.println("Bubble: " + bubbleTime + " ns");
@@ -93,7 +102,7 @@ public class Day1_Set1_Task2 {
 }
 
 ---OUTPUT---
-Original Orders:
+ Original Orders:
 2500.0 1500.0 3200.0 800.0 2500.0 1200.0 4500.0 1500.0 2800.0 900.0 
 
 Bubble Sort:
@@ -104,13 +113,26 @@ Bubble Result:
 4500.0 3200.0 2800.0 2500.0 2500.0 1500.0 1500.0 1200.0 900.0 800.0 
 
 Merge Sort:
+Merge Pass 1: 2500.0 1500.0 3200.0 800.0 2500.0 1200.0 4500.0 1500.0 2800.0 900.0 
+Merge Pass 2: 3200.0 2500.0 1500.0 800.0 4500.0 2500.0 1500.0 1200.0 2800.0 900.0 
+Merge Pass 3: 4500.0 3200.0 2500.0 2500.0 1500.0 1500.0 1200.0 800.0 2800.0 900.0 
+Merge Pass 4: 4500.0 3200.0 2800.0 2500.0 2500.0 1500.0 1500.0 1200.0 900.0 800.0 
 Merge Result:
 4500.0 3200.0 2800.0 2500.0 2500.0 1500.0 1500.0 1200.0 900.0 800.0 
 
 Built-in Sort:
+After Arrays.sort() (Ascending):
+800.0 900.0 1200.0 1500.0 1500.0 2500.0 2500.0 2800.0 3200.0 4500.0 
+Built-in Pass 1: 4500.0 900.0 1200.0 1500.0 1500.0 2500.0 2500.0 2800.0 3200.0 800.0 
+Built-in Pass 2: 4500.0 3200.0 1200.0 1500.0 1500.0 2500.0 2500.0 2800.0 900.0 800.0 
+Built-in Pass 3: 4500.0 3200.0 2800.0 1500.0 1500.0 2500.0 2500.0 1200.0 900.0 800.0 
+Built-in Pass 4: 4500.0 3200.0 2800.0 2500.0 1500.0 2500.0 1500.0 1200.0 900.0 800.0 
+Built-in Pass 5: 4500.0 3200.0 2800.0 2500.0 2500.0 1500.0 1500.0 1200.0 900.0 800.0 
+Built-in Result:
 4500.0 3200.0 2800.0 2500.0 2500.0 1500.0 1500.0 1200.0 900.0 800.0 
 
 Execution Time:
-Bubble: 3621300 ns
-Merge: 21500 ns
-Built-in: 5984500 ns
+Bubble: 4922800 ns
+Merge: 2265400 ns
+Built-in: 6545900 ns
+   
