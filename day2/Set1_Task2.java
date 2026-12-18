@@ -50,10 +50,10 @@ public class Day2_Set1_Task2 {
 	   System.out.println("Collision Occured: " + (ht.hash("SKU-101") == ht.hash("SKU-110")));
 	   System.out.println("Search SKU-101: " + ht.search("SKU-101"));
 	   System.out.println("\nPerformance Comparison:");
-	   HashTable custom = new HashTable(10);
+	   HashTable custom = new HashTable(100000);
 	   HashMap<String,Integer>map = new HashMap<>();
-	   String skus[] = new String[10];
-	   for(int i=0;i<10;i++) {
+	   String skus[] = new String[100000];
+	   for(int i=0;i<100000;i++) {
 		   skus[i] = "SKU" + i;
 		   custom.insert(skus[i]);
 		   map.put(skus[i],i);
