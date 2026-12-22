@@ -99,3 +99,10 @@ DP: O(n log n)
 DP Space: O(n)
 Greedy Selection: O(n)
 Greedy Space: O(1)
+
+EXPLANATION
+1. DoctorAppointment Class: Stores appointment ID, start time and end time.
+2. Sorting: Sorts appointments based on their ending time using Arrays.sort().
+3. findPrevious(): Uses Binary Search to find the previous non-overlapping appointment.
+4. Dynamic Programming: Uses a dp array to find the maximum number of non-overlapping appointments.
+5. Greedy Approach: Selects appointments that do not overlap and compares the result with Dynamic Programming.
