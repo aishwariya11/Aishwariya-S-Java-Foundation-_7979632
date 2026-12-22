@@ -37,3 +37,10 @@ Starting Hour: 5
 Ending Hour: 8
 Total Parcels: 520
 Highest Average: 130.0
+
+EXPLANATION
+1. The parcels[] array stores the number of parcels processed every hour.
+2. The program first checks whether at least 4 hours of data are available.
+3. The first for loop calculates the total parcels for the initial 4-hour window.
+4. The Sliding Window technique removes the previous value and adds the next value to calculate each new 4-hour total.
+5. If a higher total is found, maxSum and start are updated, and the program calculates the highest average using maxSum / 4.0.
