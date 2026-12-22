@@ -107,3 +107,10 @@ Searching Hub: H60
 Hub Found
 
 Height with Sorted Input: 9
+
+EXPLANATION
+1. The Node class stores each logistics hub name with left and right child references.
+2. The insert() method inserts hub names into a Binary Search Tree using compareTo() to arrange them alphabetically.
+3. The search() method searches for a particular hub, while inorder(), preorder() and postorder() display different tree traversals.
+4. The height() method calculates the maximum number of levels in the tree using recursion and Math.max().
+5. The program compares tree heights for normal input and sorted input to show how insertion order affects BST performance.
