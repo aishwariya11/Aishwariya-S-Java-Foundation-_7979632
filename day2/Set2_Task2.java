@@ -82,3 +82,10 @@ Claim 1 Index: 2
 Claim 2 Index: 2
 Collision Occurred
 Handled Using Chaining
+    
+EXPLANATION
+1. The Node class stores the insurance claim key and a reference to the next node.
+2. The normalize() method removes spaces and converts the policy details into uppercase.
+3. The createKey() method combines the policy number and claim date to create a unique key.
+4. The insert() method checks whether the key already exists; if it exists, it returns false as a duplicate claim.
+5. The hash() method calculates the index, and collisions are handled using Separate Chaining with linked lists.
