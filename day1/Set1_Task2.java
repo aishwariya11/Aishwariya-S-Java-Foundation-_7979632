@@ -135,4 +135,12 @@ Execution Time:
 Bubble: 4922800 ns
 Merge: 2265400 ns
 Built-in: 6545900 ns
+
+EXPLANATION----
+1. display(): Prints all the elements in the array using an enhanced for loop.
+2. bubbleSort(): Compares adjacent elements and swaps them if the left element is smaller, sorting in descending order.
+3. mergeSort(): Divides the array into smaller sections, compares elements and merges them in descending order.
+4. Arrays.sort(): Sorts the array in ascending order, then reverses it by swapping the first and last elements.
+5. main(): Creates transaction amount arrays, calls all three sorting methods, displays the results and calculates their execution times.
+
    
