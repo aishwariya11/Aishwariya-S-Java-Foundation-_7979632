@@ -65,3 +65,10 @@ Space Complexity: O(n)
 
 Data Structure: HashSet
 Reason: Fast duplicate detection.
+
+EXPLANATION
+1. Booking Class: Stores appointment ID, patient ID and booking time slot.
+2. HashSet: Stores unique combinations of patient ID and time slot.
+3. Duplicate Detection: Checks whether the same patient has already booked the same time slot using contains().
+4. Add Booking: If the combination is new, add() stores it in the HashSet.
+5. Complexity: Average Search and Insert – O(1), Total Time – O(n), Space – O(n).
