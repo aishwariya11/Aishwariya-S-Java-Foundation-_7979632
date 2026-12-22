@@ -82,10 +82,18 @@ Adjustment added: 202
 Adjustment added: 203
 Reversed adjustment: 203
 Reversed adjustment: 202
-
+    
 Complexity:
 Queue Enqueue: O(1)
 Queue Dequeue: O(1)
 Stack Push: O(1)
 Stack Pop: O(1)
 Space Complexity: O(n)
+
+----EXPLANATION---
+1. BankReviewQueue: Uses a circular queue and follows FIFO to review transactions.
+2. Enqueue: Adds new transactions to the queue.
+3. Dequeue: Removes the oldest transaction for review.
+4. BankAdjustmentStack: Uses a stack and follows LIFO to reverse the latest adjustments.
+5. Complexity: Enqueue, Dequeue, Push and Pop – O(1); Space Complexity – O(n).
+
