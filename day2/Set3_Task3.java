@@ -97,3 +97,10 @@ Minimum Hops: 5
 
 DFS Reachable Hubs from H1:
 H1 H2 H4 H7 H5 H9 H8 H6 H3 H10 
+
+EXPLANATION
+1. LinkedHashMap stores 10 logistics hubs and their connected routes using an adjacency list.
+2. addHub() creates a hub, and addRoute() connects two hubs in both directions, making it an undirected graph.
+3. bfs() uses a Queue to find the shortest route from H1 to H10 and a parent HashMap to reconstruct the path.
+4. dfs() uses recursion and a HashSet to visit all reachable hubs without visiting the same hub twice.
+5. The main() method creates the routes, displays the adjacency list, finds the shortest route and prints all reachable hubs
