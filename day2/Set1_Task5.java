@@ -36,3 +36,9 @@ Matching Pairs:
 20 + 80 = 100
 30 + 70 = 100
 40 + 60 = 100
+EXPLANATION
+1. The values[] array stores gift card values in sorted ascending order.
+2. left starts from the first element, and right starts from the last element.
+3. The while loop calculates the sum of the two selected values.
+4. If the sum equals 100, the pair is printed; if it is smaller, left moves forward, otherwise right moves backward.
+5. The loop continues until both pointers meet, finding all matching pairs.
