@@ -57,3 +57,10 @@ Original Order ID: 102
 
 Time Complexity: O(n)
 Space Complexity: O(n)
+
+----EXPLANATION---
+1. OrderData Class: Stores order details such as order ID, customer ID, transaction amount and creation time.
+2. Order Array: Creates 10 sample orders with different customer IDs, amounts and timestamps.
+3. HashMap: Stores transaction details as keys and order IDs as values to check duplicate orders quickly.
+4. Duplicate Detection: Combines customer ID, amount and timestamp into a key and checks whether the same key already exists in the HashMap.
+5. Output: Displays the duplicate order ID and its original order ID, then prints the time and space complexity.
