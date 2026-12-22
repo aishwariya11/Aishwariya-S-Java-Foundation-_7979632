@@ -89,3 +89,10 @@ Automotive Beauty Books Footwear Garden Furniture Health Grocery Kitchen Jewelry
 
 Searching Category: Electronics
 Category Found
+
+----EXPLANATION---
+1. Node Class: Stores category names with left and right child references.
+2. Insert: Inserts 15 product categories into the Binary Search Tree using alphabetical order.
+3. Search: Searches for a category by comparing names and moving left or right.
+4. Tree Traversals: Inorder prints left-root-right, Preorder prints root-left-right, and Postorder prints left-right-root.
+5. Output: Displays all three traversals and checks whether the Electronics category exists.
