@@ -152,3 +152,9 @@ Quick Sort Worst: O(n^2)
 Selection Sort Space: O(1)
 Quick Sort Average Space: O(log n)
 
+---EXPLANATION---
+1. HospitalAppointment Class: Stores appointment ID, urgency level and arrival time.
+2. comesFirst(): Compares appointments based on urgency first and arrival time next.
+3. Selection Sort: Finds the highest-priority appointment and swaps it into the correct position.
+4. Quick Sort: Uses a pivot to divide appointments and sorts them recursively.
+5. Performance Comparison: Compares swaps and execution time of both sorting algorithms, along with their time and space complexity.
