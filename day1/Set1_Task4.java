@@ -88,3 +88,10 @@ Undo: Edit 103
 
 Built-in Queue:
 Dispatch Order: 101
+
+---EXPLANATION---
+1. Custom Stack: Uses an array and follows LIFO (Last In, First Out) to perform undo operations.
+2. Custom Queue: Uses a circular array and follows FIFO (First In, First Out) to dispatch orders.
+3. push() and pop(): Add and remove elements from the Stack.
+4. offer() and poll(): Add and remove elements from the built-in Queue using ArrayDeque.
+5. Final Output: Stack removes Order 103 first, while Queue dispatches Order 101 first.
