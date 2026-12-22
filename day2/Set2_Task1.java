@@ -93,3 +93,10 @@ Postorder traversal:
 
 Searching claim ID: 107
 claim found
+
+EXPLANATION
+1. The Node class stores each insurance claim ID along with left and right child references.
+2. The insert() method inserts claim IDs into a Binary Search Tree (BST), placing smaller values on the left and larger values on the right.
+3. The search() method searches for a claim ID by comparing it with the current node.
+4. inorder(), preorder() and postorder() display the claim IDs in three different traversal orders.
+5. The main() method inserts 10 claim IDs, displays all traversals and searches for claim ID 107.
