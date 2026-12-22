@@ -33,3 +33,10 @@ Busiest 3-Hour Window:
 Start Time: 17:00
 End Time: 20:00
 Total Requests: 3950
+
+EXPLANATION
+1. The requests[] array stores the number of requests received every hour.
+2. The first for loop calculates the total requests for the first 3-hour window.
+3. maxSum stores the highest request total, and startHour stores its starting hour.
+4. The sliding window removes the previous hour's value and adds the next hour's value instead of recalculating the entire sum.
+5. If the new window has a higher total, the program updates maxSum and startHour.
