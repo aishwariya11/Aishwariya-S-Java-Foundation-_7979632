@@ -86,3 +86,10 @@ Search SKU-101: true
 Performance Comparison:
 Custom Hash Table Lookup Time: 11600 ns
 HashMap Lookup time: 6800 ns
+
+EXPLANATION
+1. Node stores each SKU key and a reference to the next node.
+2. HashTable creates an array and uses the hash() method to calculate the index.
+3. insert() stores the SKU at the calculated index using chaining to handle collisions.
+4. search() checks the linked list at that index to find the required SKU.
+5. The program compares lookup time between the custom hash table and Java's built-in HashMap for 100,000 SKUs.
