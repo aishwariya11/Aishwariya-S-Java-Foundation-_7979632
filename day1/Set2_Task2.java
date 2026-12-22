@@ -107,3 +107,10 @@ Space Complexity of Merge Sort: O(n)
 
 Stability:
 Both algorithms are stable in this implementation.
+
+----EXPLANATION---
+1. BankTransaction Class: Stores transaction name and posting date.
+2. Insertion Sort: Sorts transactions by posting date by shifting elements.
+3. Merge Sort: Divides the array into smaller parts, sorts them and merges them.
+4. Complexity: Insertion Sort – O(n²), Merge Sort – O(n log n).
+5. Stability: Both algorithms are stable and maintain the original order of transactions with the same date.
