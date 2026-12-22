@@ -103,3 +103,10 @@ Space Complexity: O(1)
 
 Conclusion:
 Binary Search requires fewer comparisons for sorted records.
+
+----EXPLANATION---
+1. Patient Class: Stores patient ID and name for each patient record.
+2. Linear Search: Checks patient IDs one by one until the target is found.
+3. Binary Search: Divides the sorted patient records into halves to find the target faster.
+4. Performance Analysis: Performs 1000 lookups and calculates total comparisons, average comparisons and execution time.
+5. Conclusion: Binary Search requires fewer comparisons (2.9) than Linear Search (5.5) for sorted records.
