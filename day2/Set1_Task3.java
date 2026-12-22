@@ -131,3 +131,10 @@ Deployment Order: [Cart, Pricing, Authentication, Inventory, Notification]
 No Circular Dependency
 After Adding Circular Dependency:
 Circular Dependency Detected
+
+EXPLANATION
+1. LinkedHashMap stores microservices and their dependencies in insertion order.
+2. addService() creates a service, and addDependency() connects one service to another.
+3. bfs() uses a Queue to visit connected services level by level, while dfs() uses recursion to explore one path deeply.
+4. topologicalSort() uses indegree and a Queue to find a valid service deployment order.
+5. hasCycle() uses DFS with visited and path sets to detect circular dependencies.
