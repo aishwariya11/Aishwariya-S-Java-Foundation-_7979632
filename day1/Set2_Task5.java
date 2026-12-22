@@ -69,3 +69,10 @@ Brute Force Time: O(n)
 Divide and Conquer Time: O(n)
 Divide and Conquer Space: O(log n)
 Brute Force Space: O(1)
+
+----EXPLANATION---
+1. Brute Force: Checks each array element to find the lowest and highest amounts.
+2. Divide and Conquer: Divides the array into smaller parts and finds minimum and maximum separately.
+3. Recursion: Calls findMinMax() repeatedly to process smaller arrays.
+4. Math.min() & Math.max(): Compare results and find the final minimum and maximum.
+5. Complexity: Brute Force – O(n), Divide and Conquer – O(n), Space – O(log n).
