@@ -99,3 +99,10 @@ No Circular Dependency
 
 After Adding a Loop:
 Circular Dependency Detected
+
+EXPLANATION
+1. LinkedHashMap stores insurance claim approval stages and their connections as a directed graph.
+2. addStage() adds a new stage, and addPath() creates a connection between two stages.
+3. bfs() uses a Queue to find the shortest path from Registration to Settlement and a parent map to reconstruct the path.
+4. dfs() uses recursion and three states (0 = unvisited, 1 = visiting, 2 = visited) to detect cycles.
+5. detectCycle() checks all stages, and the program adds a loop to verify circular dependency detection.
