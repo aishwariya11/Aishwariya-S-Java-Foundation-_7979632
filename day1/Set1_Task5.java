@@ -39,3 +39,10 @@ Total Coins: 3
 
 Dynamic Programming Approach:
 Minimum Coins: 2
+
+-----EXPLANATION---
+1. Greedy Approach: Selects coins one by one based on the given order until the amount becomes zero.
+2. Remaining: Tracks the balance amount after selecting each coin.
+3. Dynamic Programming: Uses a dp array to calculate the minimum number of coins for each amount.
+4. Math.min(): Selects the minimum coins required by comparing possible combinations.
+5. Final Output: Greedy uses 3 coins, whereas Dynamic Programming finds the minimum of 2 coins (3 + 3).
