@@ -26,3 +26,9 @@ class Day2_Set3_Task5 {
 ----OUTPUT---
 Delivery Route: H1-A2-B3-A2-H1
 The Route is a Palindrome
+EXPLANATION
+1. The route variable stores the delivery route as a string.
+2. split("[^a-zA-Z0-9]+") separates the route into individual hub names.
+3. left starts from the first hub, and right starts from the last hub.
+4. The while loop compares both ends using equals() and moves towards the centre.
+5. If all matching positions are equal, the route is a palindrome; otherwise, it is not.
