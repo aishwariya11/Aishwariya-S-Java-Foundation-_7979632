@@ -59,3 +59,10 @@ Original Transaction ID: 101
 Complexity:
 Average Time: O(n)
 Space Complexity: O(n)
+
+----EXPLANATION---
+1. Transaction Class: Stores transaction ID, account, amount, merchant and time.
+2. HashMap: Groups transactions using account number, amount and merchant as a key.
+3. ArrayList: Stores multiple transactions with the same key.
+4. Duplicate Detection: Checks whether matching transactions occurred within 60 seconds.
+5. Complexity: Average Time – O(n), Space Complexity – O(n).
