@@ -84,3 +84,10 @@ Queue Dequeue: O(1)
 Stack Push: O(1)
 Stack Pop: O(1)
 Space Complexity: O(n)
+
+EXPLANATION
+1. HospitalQueue: Uses a circular queue and follows FIFO to manage walk-in patient tokens.
+2. Enqueue: Adds new patient tokens to the queue.
+3. Dequeue: Calls patients in the order they joined the queue.
+4. PatientHistoryStack: Uses LIFO to store and retrieve recently viewed patient records.
+5. Complexity: Enqueue, Dequeue, Push and Pop – O(1); Space Complexity – O(n).
