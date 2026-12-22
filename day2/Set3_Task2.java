@@ -36,4 +36,9 @@ TRK102 at H2 : New Scan
 TRK101 at H1 : Duplicate Scan
 TRK101 at H3 : New Scan
 TRK103 at H2 : New Scan
- 
+ EXPLANATION
+1. HashMap<String, HashSet<String>> stores each parcel ID as a key and its scanned hub IDs as a value.
+2. The tracking[] array stores parcel IDs, and the hubs[] array stores their corresponding hub IDs.
+3. The for loop checks each parcel and its scanned hub.
+4. If the parcel is not already in the HashMap, a new HashSet is created for that parcel.
+5. contains() checks whether the parcel was already scanned at that hub; if yes, it displays Duplicate Scan, otherwise it adds the new hub
