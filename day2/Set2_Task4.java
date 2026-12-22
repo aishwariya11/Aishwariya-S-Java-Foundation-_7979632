@@ -36,3 +36,10 @@ Number of Days: 4
 Starting Day: 9
 Ending Day: 12
 All Days Exceeded 100 Claims
+    
+EXPLANATION
+1. The claims[] array stores the number of insurance claims received each day.
+2. The program checks whether the array is empty; if empty, it displays a message and stops.
+3. left represents the starting position, and right moves through the array.
+4. If the current day's claims are 100 or less, left moves to the next day to start a new consecutive period.
+5. The program calculates the consecutive period length and updates maxLength and startDay whenever a longer period is found.
