@@ -92,3 +92,10 @@ Complexity:
 Binary Search: O(log n)
 Linear Search: O(n)
 Space Complexity: O(1) for both searches
+
+----EXPLANATION---
+1. Binary Search: Finds the target by repeatedly dividing the sorted array into two halves.
+2. Linear Search: Checks each element one by one until the target is found.
+3. Comparison Count: Counts how many times each search checks an element.
+4. Comparison Analysis: Calculates best, average and worst-case comparisons for both searches.
+5. Time Complexity: Binary Search – O(log n), Linear Search – O(n), Space Complexity – O(1) for both.
