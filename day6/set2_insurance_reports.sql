@@ -1,9 +1,7 @@
--- Insurance policy-administration reports (MySQL 8.0+)
 DROP DATABASE IF EXISTS insurance_reports;
 CREATE DATABASE insurance_reports;
 USE insurance_reports;
 
--- Fixed report date so results are repeatable. Use CURDATE() for live reports.
 SET @asof = DATE('2026-12-23');
 
 CREATE TABLE products (
@@ -74,7 +72,7 @@ INSERT INTO claims (policy_id,claim_date,claim_amount,status) VALUES
  (8,'2026-10-12',4000,'REJECTED'),(6,'2026-11-20',2000,'APPROVED'),
  (4,'2026-12-02',10000,'PENDING');
 
--- Q1. Policies expiring in the next 30 days (today through today + 30)
+-- 1. Policies expiring in the next 30 days (today through today + 30)
 -- INNER JOIN: every policy has a customer and a product; only matched rows matter.
 SELECT CONCAT(SUBSTRING(p.policy_no,1,9),'****',SUBSTRING(p.policy_no,-2)) AS masked_policy_no,
        c.customer_name, pr.product_name, p.end_date,
@@ -86,7 +84,7 @@ WHERE p.status = 'ACTIVE'
   AND p.end_date BETWEEN @asof AND DATE_ADD(@asof, INTERVAL 30 DAY)
 ORDER BY p.end_date;
 
--- Q2. Premium collected per product, with share of the total
+-- 2. Premium collected per product, with share of the total
 -- LEFT JOIN: keeps products with no policy or premium.
 -- CROSS JOIN: attaches the one-row grand total to every product.
 SELECT pr.product_name,
@@ -99,7 +97,7 @@ CROSS JOIN (SELECT SUM(amount) AS grand_total FROM premiums) t
 GROUP BY pr.product_id, pr.product_name, t.grand_total
 ORDER BY total_premium DESC;
 
--- Q3. Customers with more than one active policy
+-- 3. Customers with more than one active policy
 -- INNER JOIN: only customers who hold policies can qualify.
 SELECT c.customer_id, c.customer_name, COUNT(*) AS active_policies
 FROM customers c
@@ -109,7 +107,7 @@ GROUP BY c.customer_id, c.customer_name
 HAVING COUNT(*) > 1
 ORDER BY c.customer_id;
 
--- Q4. Claim ratio per product = approved claims / premium collected * 100
+-- 4. Claim ratio per product = approved claims / premium collected * 100
 -- LEFT JOIN: keeps products with no claims. Premiums and claims are summed
 -- per policy first, so multiple rows cannot multiply each other.
 SELECT pr.product_name,
@@ -125,7 +123,7 @@ LEFT JOIN (SELECT policy_id, SUM(claim_amount) AS claimed
 GROUP BY pr.product_id, pr.product_name
 ORDER BY claim_ratio_pct DESC;
 
--- Q4b. Task 3: products whose claim ratio is above 60 percent (GROUP BY + HAVING)
+-- 4b. Task 3: products whose claim ratio is above 60 percent (GROUP BY + HAVING)
 -- INNER JOIN: a product needs policies and premiums to exceed 60%.
 -- LEFT JOIN to claims: claim-free policies still count in the premium total.
 SELECT pr.product_name,
@@ -140,7 +138,7 @@ GROUP BY pr.product_id, pr.product_name
 HAVING COALESCE(SUM(cl.claimed),0) * 100 / SUM(pm.premium) > 60
 ORDER BY claim_ratio_pct DESC;
 
--- Q5. Policies without claims (no claim of any status)
+-- 5. Policies without claims (no claim of any status)
 -- LEFT JOIN + IS NULL: anti-join. INNER JOIN to customers for the name.
 SELECT CONCAT(SUBSTRING(p.policy_no,1,9),'****',SUBSTRING(p.policy_no,-2)) AS masked_policy_no,
        c.customer_name, p.status
@@ -150,7 +148,7 @@ LEFT JOIN claims cl ON cl.policy_id = p.policy_id
 WHERE cl.claim_id IS NULL
 ORDER BY p.policy_id;
 
--- Q6. Average premium per payment by age band
+-- 6. Average premium per payment by age band
 -- CROSS JOIN: pairs the single report date with every premium row for the age calculation.
 -- LEFT JOIN: keeps an age band even if it has no premiums.
 SELECT b.age_band,
@@ -176,7 +174,7 @@ LEFT JOIN (
 GROUP BY b.age_band, b.sort_no
 ORDER BY b.sort_no;
 
--- Q7. Monthly new policies (by start date)
+-- 7. Monthly new policies (by start date)
 -- No join: every value needed is in policies.
 SELECT CONCAT(YEAR(start_date),'-',SUBSTRING(CAST(start_date AS CHAR),6,2)) AS policy_month,
        COUNT(*) AS new_policies
@@ -184,7 +182,7 @@ FROM policies
 GROUP BY policy_month
 ORDER BY policy_month;
 
--- Q8. Top 5 agents by premium collected
+-- 8. Top 5 agents by premium collected
 -- INNER JOIN: only agents with collected premium can rank.
 SELECT a.agent_id, a.agent_name, SUM(pm.amount) AS total_premium
 FROM agents a
