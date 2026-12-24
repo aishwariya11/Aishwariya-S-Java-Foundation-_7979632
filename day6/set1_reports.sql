@@ -1,12 +1,8 @@
--- =========================================================
--- Retail Sales Reports (MySQL 8.0)
--- Revenue = quantity * unit_price, all orders (paid or unpaid)
--- =========================================================
 DROP DATABASE IF EXISTS retail_db;
 CREATE DATABASE retail_db;
 USE retail_db;
 
--- ---------- TABLES ----------
+--- TABLES --
 CREATE TABLE customers (
   customer_id INT PRIMARY KEY, customer_name VARCHAR(50),
   city VARCHAR(30), signup_date DATE, loyalty_points INT);
@@ -26,7 +22,7 @@ CREATE TABLE payments (
   payment_id INT PRIMARY KEY, order_id INT, payment_date DATE, amount DECIMAL(10,2),
   FOREIGN KEY (order_id) REFERENCES orders(order_id));
 
--- ---------- SAMPLE DATA ----------
+--- SAMPLE DATA --
 INSERT INTO customers VALUES
 (1,'Arun Kumar','Coimbatore','2025-11-10',120),
 (2,'Priya Sharma','Chennai','2025-12-05',80),
@@ -70,7 +66,7 @@ INSERT INTO payments VALUES
 (4,1004,'2026-02-04',14500),(5,1005,'2026-02-14',3500),(6,1006,'2026-02-15',46000),
 (7,1008,'2026-03-08',2000),(8,1010,'2026-03-16',92000),(9,1011,'2026-03-28',7000);
 
--- ---------- Q1. Top 5 products by revenue ----------
+--- 1. Top 5 products by revenue ---
 SELECT UPPER(p.product_name) AS product,
        SUM(oi.quantity) AS units_sold,
        ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue_rs
@@ -80,7 +76,7 @@ GROUP BY p.product_id, p.product_name
 ORDER BY revenue_rs DESC
 LIMIT 5;
 
--- ---------- Q2. Month-wise sales ----------
+-- 2. Month-wise sales --
 SELECT DATE_FORMAT(o.order_date, '%b %Y') AS sales_month,
        COUNT(DISTINCT o.order_id) AS total_orders,
        ROUND(SUM(oi.quantity * oi.unit_price), 2) AS sales_rs
@@ -89,7 +85,7 @@ JOIN order_items oi ON oi.order_id = o.order_id
 GROUP BY DATE_FORMAT(o.order_date, '%Y-%m'), DATE_FORMAT(o.order_date, '%b %Y')
 ORDER BY MIN(o.order_date);
 
--- ---------- Q3. Customers with more than 3 orders ----------
+--- 3. Customers with more than 3 orders --
 -- WHERE filters rows BEFORE grouping; HAVING filters groups AFTER grouping.
 SELECT CONCAT(UPPER(c.customer_name), ' (', c.city, ')') AS customer,
        COUNT(o.order_id) AS order_count,
@@ -101,7 +97,7 @@ GROUP BY c.customer_id, c.customer_name, c.city
 HAVING COUNT(o.order_id) > 3
 ORDER BY c.customer_id;
 
--- ---------- Q4. Average basket value per city ----------
+-- 4. Average basket value per city --
 SELECT UPPER(c.city) AS city,
        COUNT(*) AS total_orders,
        ROUND(AVG(b.basket_value), 2) AS avg_basket_rs
@@ -112,7 +108,7 @@ JOIN customers c ON c.customer_id = o.customer_id
 GROUP BY c.city
 ORDER BY avg_basket_rs DESC;
 
--- ---------- Q5. Orders without payment (LEFT JOIN) ----------
+--- 5. Orders without payment (LEFT JOIN) ---
 SELECT o.order_id,
        c.customer_name,
        DATE_FORMAT(o.order_date, '%d-%b-%Y') AS ordered_on,
@@ -123,7 +119,7 @@ LEFT JOIN payments p ON p.order_id = o.order_id
 WHERE p.payment_id IS NULL
 ORDER BY o.order_id;
 
--- ---------- Q6. Customers with no orders ----------
+--- 6. Customers with no orders --
 SELECT c.customer_id,
        CONCAT(c.customer_name, ' - ', c.city) AS customer,
        DATE_FORMAT(c.signup_date, '%d-%b-%Y') AS joined_on
@@ -132,7 +128,7 @@ LEFT JOIN orders o ON o.customer_id = c.customer_id
 WHERE o.order_id IS NULL
 ORDER BY c.customer_id;
 
--- ---------- Q7. Product category revenue share ----------
+-- 7. Product category revenue share --
 SELECT p.category,
        ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue_rs,
        ROUND(100 * SUM(oi.quantity * oi.unit_price)
@@ -142,7 +138,7 @@ JOIN products p ON p.product_id = oi.product_id
 GROUP BY p.category
 ORDER BY revenue_rs DESC;
 
--- ---------- Q8. Day with the highest sales ----------
+-- 8. Day with the highest sales --
 SELECT DATE_FORMAT(o.order_date, '%d-%b-%Y') AS best_day,
        COUNT(DISTINCT o.order_id) AS total_orders,
        ROUND(SUM(oi.quantity * oi.unit_price), 2) AS sales_rs
@@ -152,7 +148,7 @@ GROUP BY o.order_date
 ORDER BY SUM(oi.quantity * oi.unit_price) DESC
 LIMIT 1;
 
--- ---------- NULL behaviour demo ----------
+-- NULL behaviour demo --
 -- loyalty_points is NULL for 3 of the 7 customers
 SELECT COUNT(*) AS count_all,
        COUNT(loyalty_points) AS count_points,
