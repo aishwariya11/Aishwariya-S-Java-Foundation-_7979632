@@ -1,4 +1,3 @@
--- Logistics advanced reports (MySQL 8.0.18+)
 DROP DATABASE IF EXISTS logistics_db;
 CREATE DATABASE logistics_db;
 USE logistics_db;
@@ -58,7 +57,7 @@ SELECT s.shipment_id, s.carrier_id, s.customer_id,
 FROM shipments s
 INNER JOIN delivery_events e ON e.shipment_id = s.shipment_id AND e.event_type = 'DELIVERED';
 
--- ================= TASK 1: TEN BUSINESS QUESTIONS =================
+-- TASK 1: TEN BUSINESS QUESTIONS 
 -- Q1. Shipments delayed by more than 2 days, with carrier names (INNER)
 SELECT d.shipment_id, c.carrier_name, d.delay_days
 FROM shipment_delay d
@@ -126,7 +125,7 @@ INNER JOIN shipments s ON s.customer_id = c.customer_id
 GROUP BY c.customer_id, c.customer_name
 ORDER BY total_cost DESC;
 
--- ================= TASK 2: IN, EXISTS, ANY, ALL =================
+-- TASK 2: IN, EXISTS, ANY, ALL
 -- T2a. Customers who shipped to every hub (NOT EXISTS twice)
 SELECT c.customer_name
 FROM customers c
@@ -161,7 +160,7 @@ FROM shipment_delay
 GROUP BY carrier_id
 HAVING AVG(delay_days) >= ALL (SELECT AVG(delay_days) FROM shipment_delay GROUP BY carrier_id);
 
--- ================= TASK 3: SUBQUERY vs JOIN =================
+-- TASK 3: SUBQUERY vs JOIN 
 -- A (subquery): customers with a shipment delayed by more than 2 days
 SELECT customer_name FROM customers
 WHERE customer_id IN (SELECT customer_id FROM shipment_delay WHERE delay_days > 2)
@@ -191,7 +190,7 @@ WHERE NOT EXISTS (SELECT 1 FROM shipments s WHERE s.origin_hub_id = h.hub_id);
 EXPLAIN ANALYZE SELECT h.hub_name FROM hubs h
 LEFT JOIN shipments s ON s.origin_hub_id = h.hub_id WHERE s.shipment_id IS NULL;
 
--- ================= TASK 4: SECOND-HIGHEST COST PER HUB =================
+-- TASK 4: SECOND-HIGHEST COST PER HUB 
 -- NULL means the hub has fewer than two different shipping costs.
 SELECT h.hub_name,
        (SELECT MAX(s.cost) FROM shipments s
