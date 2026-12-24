@@ -1,9 +1,7 @@
--- Telecom usage and billing reports (MySQL 8.0+)
 DROP DATABASE IF EXISTS telecom_reports;
 CREATE DATABASE telecom_reports;
 USE telecom_reports;
 
--- Fixed report date so results are repeatable. Use CURDATE() for live reports.
 SET @asof = DATE('2026-12-23');
 
 CREATE TABLE plans (
@@ -67,7 +65,7 @@ UPDATE invoices SET paid_date=NULL WHERE invoice_id IN (4,7,13);
 UPDATE invoices SET due_date='2026-12-23' WHERE invoice_id = 112;
 UPDATE invoices SET due_date='2026-12-30' WHERE invoice_id = 114;
 
--- Q1. Total call minutes per plan
+-- 1. Total call minutes per plan
 -- Purpose: voice load on each plan. LEFT JOINs keep plans with no calls.
 SELECT p.plan_name, ROUND(COALESCE(SUM(c.duration_sec),0)/60,2) AS total_minutes
 FROM plans p
@@ -76,7 +74,7 @@ LEFT JOIN call_records c ON c.subscriber_id = s.subscriber_id
 GROUP BY p.plan_id, p.plan_name
 ORDER BY total_minutes DESC, p.plan_id;
 
--- Q2. Subscribers exceeding their monthly data limit
+-- 2. Subscribers exceeding their monthly data limit
 -- Purpose: find upgrade or overage candidates, checked month by month.
 SELECT DATE_FORMAT(c.usage_date,'%Y-%m') AS usage_month, s.subscriber_name, p.plan_name,
        SUM(c.data_mb) AS used_mb, p.data_limit_mb, SUM(c.data_mb)-p.data_limit_mb AS excess_mb
@@ -87,7 +85,7 @@ GROUP BY usage_month, s.subscriber_id, s.subscriber_name, p.plan_name, p.data_li
 HAVING SUM(c.data_mb) > p.data_limit_mb
 ORDER BY usage_month, excess_mb DESC;
 
--- Q3. Month-wise revenue
+-- 3. Month-wise revenue
 -- Purpose: billed, collected and outstanding amount for each billing month.
 SELECT DATE_FORMAT(bill_month,'%Y-%m') AS billing_month,
        SUM(amount) AS billed,
@@ -97,7 +95,7 @@ FROM invoices
 GROUP BY billing_month
 ORDER BY billing_month;
 
--- Q4. Invoices overdue by more than 15 days
+-- 4. Invoices overdue by more than 15 days
 -- Purpose: collection follow-up list (unpaid and more than 15 days past due).
 SELECT CONCAT('INV-',DATE_FORMAT(i.bill_month,'%Y%m'),'-',LPAD(i.invoice_id,5,'0')) AS invoice_no,
        s.subscriber_name, i.amount, i.due_date, DATEDIFF(@asof,i.due_date) AS days_overdue
@@ -106,7 +104,7 @@ INNER JOIN subscribers s ON s.subscriber_id = i.subscriber_id
 WHERE i.paid_date IS NULL AND DATEDIFF(@asof,i.due_date) > 15
 ORDER BY days_overdue DESC, i.invoice_id;
 
--- Q5. Subscribers with no usage
+-- 5. Subscribers with no usage
 -- Purpose: find inactive connections (LEFT JOIN + IS NULL).
 SELECT s.subscriber_id, s.subscriber_name, s.circle
 FROM subscribers s
@@ -114,7 +112,7 @@ LEFT JOIN call_records c ON c.subscriber_id = s.subscriber_id
 WHERE c.record_id IS NULL
 ORDER BY s.subscriber_id;
 
--- Q6. ARPU by circle per billing month
+-- 6. ARPU by circle per billing month
 -- Purpose: average billed revenue per subscriber in each circle.
 SELECT DATE_FORMAT(i.bill_month,'%Y-%m') AS billing_month, s.circle,
        COUNT(DISTINCT s.subscriber_id) AS subscribers,
@@ -124,7 +122,7 @@ INNER JOIN invoices i ON i.subscriber_id = s.subscriber_id
 GROUP BY billing_month, s.circle
 ORDER BY billing_month, arpu DESC;
 
--- Q7. Plan popularity
+-- 7. Plan popularity
 -- Purpose: rank plans by subscriber count, including plans nobody uses.
 SELECT p.plan_name, COUNT(s.subscriber_id) AS subscribers,
        ROUND(COUNT(s.subscriber_id)*100/(SELECT COUNT(*) FROM subscribers),2) AS share_pct
@@ -133,7 +131,7 @@ LEFT JOIN subscribers s ON s.plan_id = p.plan_id
 GROUP BY p.plan_id, p.plan_name
 ORDER BY subscribers DESC, p.plan_id;
 
--- Q8. Top 10 data consumers
+-- 8. Top 10 data consumers
 -- Purpose: heaviest data users across all months.
 SELECT s.subscriber_id, s.subscriber_name, SUM(c.data_mb) AS total_mb,
        ROUND(SUM(c.data_mb)/1024,2) AS total_gb
@@ -143,7 +141,7 @@ GROUP BY s.subscriber_id, s.subscriber_name
 ORDER BY total_mb DESC, s.subscriber_id
 LIMIT 10;
 
--- Q9. Formatted invoice numbers and due-date status (Task 2)
+-- 9. Formatted invoice numbers and due-date status (Task 2)
 -- Purpose: show each November invoice with its payment state.
 SELECT CONCAT('INV-',DATE_FORMAT(bill_month,'%Y%m'),'-',LPAD(invoice_id,5,'0')) AS invoice_no,
        DATE_FORMAT(due_date,'%d-%b-%Y') AS due_on,
@@ -159,7 +157,7 @@ FROM invoices
 WHERE bill_month = '2026-11-01'
 ORDER BY invoice_id;
 
--- Q10. NULL effect on SUM and AVG, and the fix (Task 3)
+-- 10. NULL effect on SUM and AVG, and the fix (Task 3)
 -- Purpose: subscribers without usage rows get NULL after a LEFT JOIN.
 -- AVG skips NULLs, so the unfixed average divides by 12 users instead of 14.
 SELECT COUNT(*) AS all_subscribers,
@@ -172,7 +170,7 @@ FROM subscribers s
 LEFT JOIN (SELECT subscriber_id, SUM(data_mb) AS total_mb
            FROM call_records GROUP BY subscriber_id) u ON u.subscriber_id = s.subscriber_id;
 
--- Q10b. When every value is NULL, SUM and AVG return NULL, not 0
+-- 10b. When every value is NULL, SUM and AVG return NULL, not 0
 -- Purpose: show why reports need IFNULL / COALESCE.
 SELECT s.subscriber_name,
        SUM(c.data_mb) AS sum_raw, AVG(c.data_mb) AS avg_raw,
@@ -183,7 +181,7 @@ WHERE s.subscriber_id IN (13,14)
 GROUP BY s.subscriber_id, s.subscriber_name
 ORDER BY s.subscriber_id;
 
--- Q11. Revenue per plan and circle (Task 4: join + GROUP BY + aggregate)
+-- 11. Revenue per plan and circle (Task 4: join + GROUP BY + aggregate)
 -- Purpose: see which plan and circle combinations earn the most.
 SELECT p.plan_name, s.circle, COUNT(i.invoice_id) AS invoices, SUM(i.amount) AS revenue
 FROM plans p
