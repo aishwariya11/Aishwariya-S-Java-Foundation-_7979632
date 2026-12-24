@@ -1,9 +1,7 @@
--- Bank credit reports (MySQL 8.0+)
 DROP DATABASE IF EXISTS bank_credit_db;
 CREATE DATABASE bank_credit_db;
 USE bank_credit_db;
 
--- Fixed report date so results are repeatable. Use CURDATE() for live reports.
 SET @asof = DATE('2026-12-24');
 
 CREATE TABLE branches (branch_id INT PRIMARY KEY, branch_name VARCHAR(30) NOT NULL);
@@ -54,7 +52,7 @@ ORDER BY l.loan_id, n.k;
 
 INSERT INTO guarantors VALUES (101,7),(103,1),(105,3),(106,2),(107,8);
 
--- =============== TASK 1: TEN QUESTIONS ===============
+-- TASK 1: TEN QUESTIONS
 -- Q1. Loans overdue by more than 3 instalments (LEFT JOIN)
 SELECT l.loan_id, c.customer_name,
        LEAST(TIMESTAMPDIFF(MONTH, l.start_date, @asof), l.tenure_months) AS due_count,
@@ -132,7 +130,7 @@ LEFT JOIN repayments r ON r.loan_id = l.loan_id
 GROUP BY l.loan_id
 ORDER BY l.loan_id;
 
--- =============== TASK 2: EXPOSURE ABOVE BRANCH AVERAGE ===============
+-- TASK 2: EXPOSURE ABOVE BRANCH AVERAGE
 -- Exposure = a customer's total loan amount in a branch
 -- T2a. Correlated subquery: average is recalculated for each outer row's branch
 WITH exposure AS (
@@ -156,7 +154,7 @@ INNER JOIN branches b ON b.branch_id = e.branch_id
 WHERE e.total > a.avg_total
 ORDER BY b.branch_id, c.customer_id;
 
--- =============== TASK 3: EXISTS / NOT EXISTS ===============
+--  TASK 3: EXISTS / NOT EXISTS 
 -- Customers with a loan but no repayment on any loan in the last 60 days
 SELECT c.customer_id, c.customer_name
 FROM customers c
@@ -168,7 +166,7 @@ WHERE EXISTS (SELECT 1 FROM loans l WHERE l.customer_id = c.customer_id)
         AND r.paid_date BETWEEN DATE_SUB(@asof, INTERVAL 60 DAY) AND @asof)
 ORDER BY c.customer_id;
 
--- =============== TASK 4: NESTED SUBQUERY ===============
+-- TASK 4: NESTED SUBQUERY 
 -- Branches whose highest loan is above the average of all branch maximums
 SELECT b.branch_name, MAX(l.amount) AS highest_loan
 FROM branches b
