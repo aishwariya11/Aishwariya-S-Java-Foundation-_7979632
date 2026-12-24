@@ -1,5 +1,3 @@
--- advanced_reports.sql : Retail returns and refunds (MySQL 8 / MariaDB 10.6+)
--- Creates its own database with sample data, then runs every report.
 DROP DATABASE IF EXISTS retail_returns;
 CREATE DATABASE retail_returns;
 USE retail_returns;
@@ -48,7 +46,7 @@ CREATE INDEX ix_sales_product ON sales(product_id, quantity);
 CREATE INDEX ix_returns_sale ON returns(sale_id, quantity);
 CREATE INDEX ix_refunds_return ON refunds(return_id, amount);
 
--- ===== TASK 1: ten questions =====
+-- TASK 1: ten questions 
 
 SELECT 'Q1 Products with return rate above 10 percent' AS report;
 WITH sold AS (SELECT product_id, SUM(quantity) AS units_sold FROM sales GROUP BY product_id),
@@ -128,7 +126,7 @@ FROM k JOIN stores st ON st.store_id = k.store_id JOIN products p ON p.product_i
 WHERE k.rnk = 1
 ORDER BY st.store_id, p.product_name;
 
--- ===== TASK 2: NULL pitfall =====
+-- TASK 2: NULL pitfall
 SELECT 'T2a WRONG: NOT IN with a NULL in the list (returns no rows)' AS report;
 SELECT COUNT(*) AS unrefunded_returns FROM returns
 WHERE return_id NOT IN (SELECT return_id FROM refunds);
@@ -138,7 +136,7 @@ SELECT r.return_id, r.reason FROM returns r
 WHERE NOT EXISTS (SELECT 1 FROM refunds f WHERE f.return_id = r.return_id)
 ORDER BY r.return_id;
 
--- ===== TASK 3: ANY and ALL, store refunds within a region =====
+--  TASK 3: ANY and ALL, store refunds within a region 
 SELECT 'T3 Store refund compared with the other stores in its region' AS report;
 WITH sr AS (
   SELECT st.store_id, st.store_name, st.region, COALESCE(SUM(f.amount), 0) AS refund_value
@@ -156,7 +154,7 @@ SELECT a.region, a.store_name, a.refund_value,
 FROM sr a
 ORDER BY a.region, a.refund_value DESC;
 
--- ===== TASK 4: nested subqueries =====
+--  TASK 4: nested subqueries 
 SELECT 'N1 Customers who returned an Electronics product' AS report;
 SELECT customer_name FROM customers
 WHERE customer_id IN (
