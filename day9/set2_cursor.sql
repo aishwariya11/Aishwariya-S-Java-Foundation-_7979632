@@ -1,5 +1,3 @@
--- Tasks 4 and 5: lapse ACTIVE policies whose premium is unpaid
--- more than 30 days (grace period) after the due date.
 USE insurance_db;
 
 DROP PROCEDURE IF EXISTS sp_lapse_policies_cursor;
@@ -7,7 +5,6 @@ DROP PROCEDURE IF EXISTS sp_lapse_policies_set;
 
 DELIMITER $$
 
--- Version A: cursor, one row at a time
 CREATE PROCEDURE sp_lapse_policies_cursor(INOUT p_processed INT)
 BEGIN
   DECLARE v_done BOOLEAN DEFAULT FALSE;
@@ -51,7 +48,6 @@ BEGIN
   SET p_processed = COALESCE(p_processed, 0) + v_count;
 END$$
 
--- Version B: the same work, set-based
 CREATE PROCEDURE sp_lapse_policies_set(INOUT p_processed INT)
 BEGIN
   DECLARE v_cutoff DATE DEFAULT CURDATE() - INTERVAL 30 DAY;
@@ -85,9 +81,3 @@ END$$
 
 DELIMITER ;
 
--- Demo (run ONE of these; the second would find nothing left to lapse):
--- SET @count = 0;
--- CALL sp_lapse_policies_cursor(@count);
--- CALL sp_lapse_policies_set(@count);
--- SELECT @count;
--- SELECT * FROM policy_audit;
