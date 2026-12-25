@@ -1,4 +1,3 @@
--- cursor.sql  (run AFTER views.sql and procedures.sql)
 USE fulfildb;
 DROP PROCEDURE IF EXISTS sp_followup_cursor;
 
