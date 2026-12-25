@@ -1,7 +1,3 @@
--- =====================================================================
--- statement_cte.sql : Monthly statement using CTE, ROW_NUMBER and LAG
--- Run after transfer.sql
--- =====================================================================
 USE bankdb;
 
 SET @month_start = CAST(DATE_FORMAT(CURRENT_DATE, '%Y-%m-01') AS DATETIME);
