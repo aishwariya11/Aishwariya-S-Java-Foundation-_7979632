@@ -1,4 +1,3 @@
--- procedures.sql  (run AFTER views.sql)
 USE fulfildb;
 DROP PROCEDURE IF EXISTS sp_place_order;
 DROP PROCEDURE IF EXISTS sp_caller_demo;
@@ -113,7 +112,6 @@ END$$
 
 DELIMITER ;
 
--- Successful order: 2 Laptops + 5 Keyboards
 SELECT product_id, name, stock FROM products ORDER BY product_id;
 CALL sp_place_order(2, '[{"product_id":1,"qty":2},{"product_id":3,"qty":5}]', @order_no);
 SELECT @order_no AS new_order_number;
