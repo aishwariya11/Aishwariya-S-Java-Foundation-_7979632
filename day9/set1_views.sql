@@ -1,4 +1,3 @@
--- views.sql  (run this file FIRST)
 DROP DATABASE IF EXISTS fulfildb;
 CREATE DATABASE fulfildb;
 USE fulfildb;
