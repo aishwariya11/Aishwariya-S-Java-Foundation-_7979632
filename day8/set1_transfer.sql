@@ -1,13 +1,8 @@
--- =====================================================================
--- transfer.sql : Bank funds transfer (MySQL 8.0, InnoDB)
--- Run the whole file first, then run statement_cte.sql.
--- WARNING: it drops and recreates the database "bankdb".
--- =====================================================================
 DROP DATABASE IF EXISTS bankdb;
 CREATE DATABASE bankdb;
 USE bankdb;
 
--- ---------- SCHEMA ----------
+-- SCHEMA 
 CREATE TABLE accounts (
     account_no   INT            PRIMARY KEY,
     holder_name  VARCHAR(50)    NOT NULL,
@@ -27,7 +22,7 @@ CREATE TABLE transactions (
     CONSTRAINT chk_amount CHECK (amount > 0)
 ) ENGINE=InnoDB;
 
--- ---------- SAMPLE DATA ----------
+-- SAMPLE DATA
 INSERT INTO accounts VALUES
     (1001, 'Asha',            10000.00, 'ACTIVE'),
     (1002, 'Ravi',             5000.00, 'ACTIVE'),
@@ -41,10 +36,7 @@ INSERT INTO transactions (account_no, txn_type, amount, txn_date, description) V
     (1002, 'CREDIT',  5000.00, @month_start - INTERVAL  9 DAY, 'Opening deposit'),
     (1003, 'CREDIT',  8000.00, @month_start - INTERVAL  8 DAY, 'Opening deposit');
 
--- =====================================================================
 -- TASK 1 : Transfer with validation, COMMIT and ROLLBACK
--- p_fail_after_debit = 1 forces a failure after the debit (used in Task 2)
--- =====================================================================
 DROP PROCEDURE IF EXISTS transfer_funds;
 
 DELIMITER $$
@@ -135,9 +127,7 @@ CALL transfer_funds(1001, 7777, 100.00, FALSE);     -- unknown account
 SELECT 'TASK 1: after transfers' AS step;
 SELECT * FROM accounts;
 
--- =====================================================================
 -- TASK 2 : Deliberate failure after the debit -> balances unchanged
--- =====================================================================
 SELECT 'TASK 2: BEFORE failed transfer' AS step;
 SELECT account_no, balance FROM accounts WHERE account_no IN (1001, 1002);
 SELECT COUNT(*) AS txn_rows_before FROM transactions;
@@ -148,9 +138,8 @@ SELECT 'TASK 2: AFTER rollback' AS step;
 SELECT account_no, balance FROM accounts WHERE account_no IN (1001, 1002);
 SELECT COUNT(*) AS txn_rows_after FROM transactions;
 
--- =====================================================================
 -- TASK 3 : SAVEPOINT - undo only the fee, keep the transfer
--- =====================================================================
+
 SELECT 'TASK 3: transfer of 1500 with fee of 25' AS step;
 
 START TRANSACTION;
@@ -195,9 +184,8 @@ SELECT 'After COMMIT' AS stage, account_no, balance
   FROM accounts WHERE account_no IN (1001, 1002, 9999);
 SELECT * FROM transactions ORDER BY txn_id;
 
--- =====================================================================
 -- TASK 5 (part 1) : Effect of autocommit
--- =====================================================================
+
 SELECT 'TASK 5: autocommit = 1 (ROLLBACK cannot undo)' AS step;
 SET autocommit = 1;
 UPDATE accounts SET balance = balance + 100 WHERE account_no = 1002;
@@ -213,16 +201,4 @@ ROLLBACK;
 SELECT account_no, balance FROM accounts WHERE account_no = 1002;  -- 8500
 SET autocommit = 1;
 
--- =====================================================================
--- ROLLBACK EVIDENCE (output from a test run on MySQL 8.0.46)
---
--- Task 2                       1001       1002     rows in transactions
---   Before                  8000.00    7000.00              5
---   Inside, after debit     7000.00    7000.00          (uncommitted)
---   After ROLLBACK          8000.00    7000.00              5
---
--- Task 3                       1001       1002       9999
---   After fee posting       6475.00    8500.00      25.00
---   After ROLLBACK TO SP    6500.00    8500.00       0.00
---   After COMMIT            6500.00    8500.00       0.00
--- =====================================================================
+
