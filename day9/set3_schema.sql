@@ -1,4 +1,3 @@
--- Run first. Assumed tables and sample data.
 DROP DATABASE IF EXISTS telecom_db;
 CREATE DATABASE telecom_db;
 USE telecom_db;
