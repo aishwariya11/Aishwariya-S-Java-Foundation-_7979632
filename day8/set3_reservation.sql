@@ -1,7 +1,3 @@
--- =====================================================================
--- reservation.sql : Stock reservation (MySQL 8.0)
--- Run the whole file first. It drops and recreates "retaildb".
--- =====================================================================
 DROP DATABASE IF EXISTS retaildb;
 CREATE DATABASE retaildb;
 USE retaildb;
@@ -70,9 +66,8 @@ INSERT INTO cart_items VALUES
     (2,105,2), (2,103,50),     -- Headphones: not enough stock
     (3,102,3);                 -- payment will fail
 
--- =====================================================================
 -- TASK 1 : Place an order (reserve stock) in one transaction
--- =====================================================================
+
 DELIMITER $$
 CREATE PROCEDURE place_order(IN p_customer INT, IN p_cart INT)
 BEGIN
@@ -159,14 +154,14 @@ BEGIN
 END$$
 DELIMITER ;
 
--- ---------- Successful order ----------
+--  Successful order
 SELECT product_id, product_name, stock FROM products WHERE product_id IN (101, 103);
 CALL place_order(10, 1);
 SET @order_ok = (SELECT MAX(order_id) FROM orders);
 CALL settle_payment(@order_ok, TRUE);
 SELECT product_id, product_name, stock FROM products WHERE product_id IN (101, 103);
 
--- ---------- Insufficient stock: prove the rollback ----------
+-- Insufficient stock: prove the rollback 
 SELECT 'BEFORE' AS stage, product_name, stock,
        (SELECT COUNT(*) FROM orders) AS orders_count,
        (SELECT COUNT(*) FROM order_lines) AS lines_count
@@ -177,7 +172,7 @@ SELECT 'AFTER' AS stage, product_name, stock,
        (SELECT COUNT(*) FROM order_lines) AS lines_count
   FROM products WHERE product_id IN (103, 105);
 
--- ---------- Payment failure: release the reserved stock ----------
+-- Payment failure: release the reserved stock 
 CALL place_order(12, 3);
 SET @order_fail = (SELECT MAX(order_id) FROM orders);
 SELECT 'Reserved' AS stage, product_name, stock FROM products WHERE product_id = 102;
@@ -185,9 +180,8 @@ CALL settle_payment(@order_fail, FALSE);
 SELECT 'Released' AS stage, product_name, stock FROM products WHERE product_id = 102;
 SELECT * FROM orders ORDER BY order_id;
 
--- =====================================================================
 -- TASK 5 (demo) : A non-transactional table (MyISAM) breaks Atomicity
--- =====================================================================
+
 DROP TABLE IF EXISTS stock_myisam;
 CREATE TABLE stock_myisam (
     product_id  INT PRIMARY KEY,
