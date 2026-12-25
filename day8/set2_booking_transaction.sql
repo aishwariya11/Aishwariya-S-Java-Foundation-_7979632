@@ -1,7 +1,3 @@
--- =====================================================================
--- booking_transaction.sql : Atomic seat booking (MySQL 8.0, InnoDB)
--- Run the whole file first. It drops and recreates "airlinedb".
--- =====================================================================
 DROP DATABASE IF EXISTS airlinedb;
 CREATE DATABASE airlinedb;
 USE airlinedb;
@@ -57,9 +53,8 @@ INSERT INTO bookings (flight_id, seat_no, passenger_id, fare) VALUES
     (1,'11B',4,4500), (1,'11C',5,4000),
     (2,'1A',9,8000),  (2,'1B',10,8000), (2,'2A',11,7000), (2,'2B',12,6000);
 
--- =====================================================================
 -- TASK 1 : Booking transaction
--- =====================================================================
+
 DELIMITER $$
 CREATE PROCEDURE book_seat(
     IN p_flight    INT,
