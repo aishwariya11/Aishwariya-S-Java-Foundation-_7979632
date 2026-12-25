@@ -1,4 +1,3 @@
--- Run first. Assumed tables and sample data (MySQL 8).
 DROP DATABASE IF EXISTS insurance_db;
 CREATE DATABASE insurance_db;
 USE insurance_db;
