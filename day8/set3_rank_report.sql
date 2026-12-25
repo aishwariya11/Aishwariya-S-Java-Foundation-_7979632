@@ -1,6 +1,3 @@
--- =====================================================================
--- rank_report.sql : run after reservation.sql
--- =====================================================================
 USE retaildb;
 
 -- TASK 2 : Products with stock below the average of their category
