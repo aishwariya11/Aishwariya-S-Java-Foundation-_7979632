@@ -1,6 +1,3 @@
--- =====================================================================
--- ranking_report.sql : run after booking_transaction.sql
--- =====================================================================
 USE airlinedb;
 
 -- TASK 3 : Rank passengers by fare within each flight
