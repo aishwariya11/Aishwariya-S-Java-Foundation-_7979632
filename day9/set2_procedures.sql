@@ -114,10 +114,3 @@ FROM policies p
 JOIN customers c ON c.customer_id = p.customer_id
 WHERE p.status = 'ACTIVE'
 ORDER BY p.renewal_date;
-
--- Demo (run by hand):
--- SET @count = 0;
--- CALL sp_renew_policy(1, @premium, @count);  -- succeeds
--- SELECT @premium, @count;
--- CALL sp_renew_policy(2, @premium, @count);  -- fails: pending claim
--- SELECT @count;                              -- still 1
